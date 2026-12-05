@@ -487,6 +487,8 @@
     body.dark .note-icon { background: var(--soft); color: #e6aab4; }
     body.dark .note-card:hover .note-icon { background: #383238; color: #e6aab4; }
 
+    .mobile-bottom-nav { display: none; }
+
     @media (max-width: 760px) {
       html { scroll-padding-top: 76px; }
       main > section { min-height: calc(100svh - 76px); height: auto; scroll-margin-top: 0; }
@@ -517,7 +519,54 @@
       .placeholder-pill { height: 52px; }
     }
     @media (max-width: 520px) {
-      html { scroll-snap-type: y mandatory; scroll-padding-top: 76px; }
+      html { scroll-snap-type: y mandatory; scroll-padding-top: 76px; scroll-padding-bottom: 76px; }
+      body { padding-bottom: 66px; }
+      .mobile-bottom-nav {
+        position: fixed;
+        left: 12px;
+        right: 12px;
+        bottom: max(10px, env(safe-area-inset-bottom));
+        z-index: 30;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 4px;
+        padding: 8px 6px;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: rgba(255,255,255,.96);
+        box-shadow: 0 8px 28px rgba(25,18,20,.14);
+        backdrop-filter: blur(14px);
+      }
+      .mobile-bottom-nav a {
+        min-width: 0;
+        min-height: 46px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        border-radius: 12px;
+        color: #77777d;
+        font-size: 10px;
+        font-weight: 700;
+      }
+      .mobile-bottom-nav a i { font-size: 16px; }
+      .mobile-bottom-nav a:active,
+      .mobile-bottom-nav a:hover,
+      .mobile-bottom-nav a:focus-visible {
+        color: var(--wine);
+        background: #f4f2f3;
+      }
+      body.dark .mobile-bottom-nav {
+        background: rgba(29,26,29,.96);
+        border-color: var(--line);
+      }
+      body.dark .mobile-bottom-nav a { color: #c9c2c6; }
+      body.dark .mobile-bottom-nav a:hover,
+      body.dark .mobile-bottom-nav a:focus-visible {
+        color: #f0a8b5;
+        background: #383238;
+      }
       main > section { min-height: calc(100svh - 76px); height: auto; padding-top: 38px; padding-bottom: 38px; scroll-margin-top: 0; scroll-snap-align: start; scroll-snap-stop: always; }
       .nav { gap: 12px; }
       .nav a { font-size: 11px; padding: 28px 0 25px; }
@@ -544,8 +593,85 @@
       .panel { padding: 16px; }
       .project-card { min-height: 112px; grid-template-columns: 115px 1fr 25px; }
       .project-image { height: 82px; }
-      .notes-grid { grid-template-columns: 1fr; }
-      .notes { padding-bottom: 38px; }
+      /* Cada seção continua sendo uma etapa própria do scroll (snap obrigatório). */
+      html { scroll-snap-type: y mandatory; scroll-padding-top: 76px; }
+      main > section {
+        min-height: calc(100svh - 76px);
+        scroll-snap-align: start;
+        scroll-snap-stop: always;
+      }
+
+      /* Sobre: redução discreta e centralização, sem alterar a seção seguinte. */
+      .about {
+        align-content: center;
+        justify-items: center;
+        text-align: center;
+        gap: 12px;
+        padding: 28px 0;
+      }
+      .about > div:first-child { width: 100%; max-width: 470px; }
+      .about .section-title { font-size: clamp(29px, 8vw, 34px); margin-bottom: 12px; }
+      .about-lines { gap: 10px; }
+      .about-description { font-size: 16px; line-height: 1.58; }
+      .about-art { width: 100%; min-height: 115px; }
+      .laptop-illustration { width: min(38%, 135px); }
+
+      /* Os quatro projetos ficam juntos na própria seção, em grade 2 x 2. */
+      .projects {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding-top: 28px;
+        padding-bottom: 34px;
+      }
+      .projects .section-title { font-size: 32px; margin-bottom: 18px; }
+      .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .project-card {
+        min-width: 0;
+        min-height: 190px;
+        padding: 12px;
+        grid-template-columns: minmax(0, 1fr) 22px;
+        gap: 8px;
+        align-content: stretch;
+        align-items: end;
+        border-radius: 14px;
+        background: linear-gradient(155deg, var(--white) 0%, #faf8f9 100%);
+      }
+      .project-image {
+        grid-column: 1 / -1;
+        height: 82px;
+        border-radius: 9px;
+        font-size: 38px !important;
+      }
+      .project-card > div:nth-child(2) { align-self: start; }
+      .project-card h3 { font-size: 14px !important; line-height: 1.25; margin-bottom: 7px !important; overflow-wrap: anywhere; }
+      .project-card p { font-size: 11px !important; line-height: 1.45 !important; }
+      .project-card .round-arrow { width: 22px; height: 22px; font-size: 9px; align-self: end; }
+      body.dark .project-card { background: linear-gradient(155deg, #1d1a1d 0%, #292629 100%); }
+
+      /* Estudos: seis blocos em duas colunas, dentro de um único scroll. */
+      .notes {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding-top: 30px;
+        padding-bottom: 42px;
+      }
+      .notes .section-title { font-size: 29px; line-height: 1.18; margin-bottom: 20px; }
+      .notes-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .note-card {
+        min-width: 0;
+        min-height: 94px;
+        padding: 12px 10px;
+        grid-template-columns: 42px minmax(0, 1fr) 20px;
+        gap: 7px;
+        border-radius: 14px;
+        background: linear-gradient(145deg, var(--white) 0%, #faf8f9 100%);
+      }
+      .note-icon { width: 42px; height: 42px; font-size: 19px; }
+      .note-name { font-size: 14px; line-height: 1.25; overflow-wrap: anywhere; }
+      .note-card .round-arrow { width: 20px; height: 20px; font-size: 9px; }
+      body.dark .note-card { background: linear-gradient(145deg, #1d1a1d 0%, #292629 100%); }
       footer { min-height: 100px; gap: 20px; }
       .footer-brand { font-size: 47px; }
     }
@@ -598,6 +724,13 @@
     </nav>
     <button class="theme-toggle" id="themeToggle" aria-label="Alternar tema"><span></span></button>
   </header>
+
+  <nav class="mobile-bottom-nav" aria-label="Navegação inferior">
+    <a href="#inicio"><i class="fa-solid fa-house"></i><span>Início</span></a>
+    <a href="#sobre"><i class="fa-regular fa-user"></i><span>Sobre</span></a>
+    <a href="#projetos"><i class="fa-solid fa-diagram-project"></i><span>Projetos</span></a>
+    <a href="#estudos"><i class="fa-solid fa-book-open"></i><span>Estudos</span></a>
+  </nav>
 
   <section class="hero" id="inicio">
     <div class="portrait">
