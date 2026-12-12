@@ -111,9 +111,13 @@
     }
     .hero-copy { position: relative; z-index: 2; }
     .eyebrow-line { width: 68px; height: 3px; background: var(--wine); margin-bottom: 20px; }
-    .hero-title {
-      font: 700 clamp(48px, 6vw, 82px)/1.1 var(--serif);
-      margin: 0 0 18px; letter-spacing: -1.8px;
+    .hero-name {
+      font: 700 clamp(64px, 6.4vw, 88px)/1.02 var(--serif);
+      margin: 0 0 12px; letter-spacing: -2.2px;
+    }
+    .hero-tagline {
+      color: var(--wine); font: 700 clamp(35px, 4vw, 56px)/1.08 var(--serif);
+      margin: 0 0 18px; letter-spacing: -1.3px;
     }
     .hero-subtitle { color: var(--muted); font: 600 clamp(21px, 2.2vw, 28px) var(--serif); margin: 0 0 28px; }
     .socials {
@@ -500,7 +504,8 @@
       .hero { padding: 42px 7% 40px; grid-template-columns:  minmax(130px,  .75fr) 1fr; gap: 25px; min-height: 360px; }
       .portrait { max-width: none; border-radius: 12px; }
       .hero::after { right: -3%; font-size: 300px; top: -45px; }
-      .hero-title { font-size: clamp(29px,5.5vw,43px); }
+      .hero-name { font-size: clamp(38px, 5.5vw, 58px); letter-spacing: -1.4px; }
+      .hero-tagline { font-size: clamp(25px, 3.8vw, 36px); letter-spacing: -.8px; }
       .hero-subtitle { font-size: 17px; }
       .social-link { width: 39px; height: 39px; font-size: 17px; }
       main { width: 90%; }
@@ -573,7 +578,8 @@
       .theme-toggle { display: none; }
       .hero { grid-template-columns: 112px 1fr; gap: 18px; padding: 30px 6%; }
       .hero::before { width: 105px; height: 170px; left: -55px; }
-      .hero-title { font-size: 27px; letter-spacing: -1px; }
+      .hero-name { font-size: clamp(27px, 6.8vw, 35px); letter-spacing: -.9px; margin-bottom: 7px; }
+      .hero-tagline { font-size: clamp(20px, 5.2vw, 27px); letter-spacing: -.5px; margin-bottom: 9px; }
       .hero-subtitle { font-size: 15px; margin-bottom: 18px; }
       .eyebrow-line { margin-bottom: 12px; }
       .socials { gap: 9px; }
@@ -783,11 +789,17 @@
         height: 2px;
         margin-bottom: 9px;
       }
-      .hero-title {
-        font-size: clamp(25px, 7.2vw, 32px);
-        line-height: 1.04;
-        letter-spacing: -1px;
-        margin-bottom: 8px;
+      .hero-name {
+        font-size: clamp(27px, 7.2vw, 34px);
+        line-height: 1.02;
+        letter-spacing: -.9px;
+        margin-bottom: 7px;
+      }
+      .hero-tagline {
+        font-size: clamp(19px, 5.2vw, 25px);
+        line-height: 1.06;
+        letter-spacing: -.5px;
+        margin-bottom: 9px;
       }
       .hero-subtitle {
         font-size: 14px;
@@ -1046,7 +1058,8 @@
     </div>
     <div class="hero-copy">
       <div class="eyebrow-line"></div>
-      <h1 class="hero-title">Transformando<br><span style="color:var(--wine)">complexidade em soluções.</span></h1>
+      <h1 class="hero-name">Lucas Vinicius</h1>
+      <h2 class="hero-tagline">Entendendo dados, modelos e algoritmos.</h2>
       <p class="hero-subtitle">Ciência de Dados · Machine Learning · Inteligência Artificial</p>
       <div class="socials">
         <a class="social-link" href="https://github.com/LucasDS9" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
