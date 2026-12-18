@@ -1037,7 +1037,63 @@
     .notes .project-card { min-height: 230px; }
     @media (max-width: 760px) { .notes .project-card { min-height: 0; } }
     @media (max-width: 520px) { .notes .project-card { min-height: 0; } }
-</style>
+    .case-grid{display:grid;gap:32px;margin:36px 0 64px}
+    .case-card{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+    .case-figure{background:var(--soft);padding:28px;display:flex;flex-direction:column;justify-content:center}
+    .case-plot{width:100%;height:auto;font:12px var(--sans);fill:var(--muted)}
+    .case-plot .res{stroke:var(--ink);stroke-dasharray:4 3;opacity:.6}
+    .case-plot .fit{stroke:var(--wine);stroke-width:3}
+    .case-plot circle{fill:var(--ink)}
+    .case-legend{font-size:13px;color:var(--muted);margin:12px 0 0;text-align:center}
+    .case-body{padding:32px;line-height:1.6}
+    .case-tag{color:var(--wine);font-weight:600;font-size:14px}
+    .case-body h2{font:700 30px/1.2 var(--serif);margin:6px 0 14px}
+    .case-metrics{display:flex;gap:36px;margin:20px 0}
+    .case-metrics dt{font-size:13px;color:var(--muted)}
+    .case-metrics dd{margin:0;font:700 28px var(--serif)}
+    .case-tech{font-size:14px;color:var(--muted)}
+    .case-button{display:inline-block;background:var(--wine);color:#fff;padding:11px 24px;border-radius:30px;font-weight:600}
+    .case-button:hover{background:var(--wine-dark)}
+    .case-button:focus-visible{outline:3px solid var(--wine);outline-offset:3px}
+    body.dark .case-card{border-color:#38343a}
+    body.dark .case-figure{background:#211e22}
+    body.dark .case-plot circle{fill:#f2eff0}
+    body.dark .case-plot .res{stroke:#f2eff0}
+    body.dark .case-plot .fit{stroke:#d85a6d}
+    body.dark .case-tag{color:#e48291}
+    .case-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+    .case-card{display:flex;flex-direction:column}
+    .case-figure{padding:16px}
+    .case-body{padding:20px;display:flex;flex-direction:column;flex:1;font-size:14px}
+    .case-body h2{font-size:21px}
+    .case-body p{margin:0 0 12px}
+    .case-metrics{margin:12px 0;gap:28px}
+    .case-metrics dd{font-size:21px}
+    .case-button{align-self:flex-start;margin-top:auto}
+    @media(max-width:1050px){.case-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:700px){.case-grid{grid-template-columns:1fr}}
+    .case-figure{padding:10px 16px}
+    .case-plot{height:140px}
+    .case-body{padding:14px 18px 16px;line-height:1.45}
+    .case-body h2{font-size:19px;margin:2px 0 8px}
+    .case-body p{margin:0 0 8px}
+    .case-metrics{margin:0 0 6px;gap:20px}
+    .case-metrics div{display:flex;gap:6px;align-items:baseline}
+    .case-metrics dd{font-size:16px}
+    .case-button{padding:7px 18px}
+    .pca .axis{stroke:var(--muted);opacity:.45}
+    .pca .pc{stroke:var(--ink);stroke-width:2.5;stroke-linecap:round}
+    .pca .orig{fill:var(--wine)}
+    .pca .proj{fill:#dc9aaa;stroke:var(--soft);stroke-width:1.5}
+    body.dark .pca .pc{stroke:#f2eff0}
+    body.dark .case-plot.pca circle.orig{fill:#c9435a}
+    body.dark .case-plot.pca circle.proj{fill:#f0bcc7}
+    .case-plot.pca circle.orig{fill:var(--wine)}
+    .case-plot.pca circle.proj{fill:#dc9aaa}
+    body.dark .case-plot.pca circle.orig{fill:#c9435a}
+    body.dark .case-plot.pca circle.proj{fill:#f0bcc7}
+    .case-plot{height:160px}
+  </style>
 </head>
 <body>
   <header class="site-header">
@@ -1761,8 +1817,25 @@
     </div>
   </article>
 
-  <div class="topic-page" id="matematica"><div class="topic-page-inner"><a class="topic-back" href="#estudos"><i class="fa-solid fa-arrow-left"></i> Voltar aos estudos</a><h1 class="topic-title">Matemática</h1></div></div>
-  <div class="topic-page" id="machine-learning"><div class="topic-page-inner"><a class="topic-back" href="#estudos"><i class="fa-solid fa-arrow-left"></i> Voltar aos estudos</a><h1 class="topic-title">Machine Learning</h1></div></div>
+  <div class="topic-page" id="matematica"><div class="topic-page-inner"><a class="topic-back" href="#estudos"><i class="fa-solid fa-arrow-left"></i> Voltar aos estudos</a><h1 class="topic-title">Matemática</h1><div class="case-grid"><article class="case-card"><div class="case-figure"><svg class="case-plot" viewBox="0 0 420 260" role="img" aria-label="Dispersão com as médias de X e Y dividindo o gráfico em quadrantes"><line class="res" x1="222.4" y1="20.0" x2="222.4" y2="236.0"/><line class="res" x1="30.0" y1="133.0" x2="400.0" y2="133.0"/><circle cx="78.0" cy="210.0" r="6"/><circle cx="154.0" cy="166.0" r="6"/><circle cx="192.0" cy="155.0" r="6"/><circle cx="306.0" cy="100.0" r="6"/><circle cx="382.0" cy="34.0" r="6"/><text x="220" y="256" text-anchor="middle">X</text><text x="8" y="14">Y</text></svg></div>
+<div class="case-body"><span class="case-tag">Estatística</span><h2>Como duas variáveis se movem juntas?</h2><p>Variância mede o quanto os dados se espalham. Covariância e correlação mostram se duas variáveis caminham na mesma direção, em direções opostas ou sem um padrão linear claro.</p>
+
+<p class="case-tech">Python, pandas, NumPy, Matplotlib</p>
+<a class="case-button" href="https://github.com/LucasDS9/Estudos-de-caso/blob/main/Mathematics/Algebra%20linear/Statistics/variance_correlation_covariance.ipynb" target="_blank" rel="noopener">Ver projeto</a></div></article><article class="case-card"><div class="case-figure"><svg class="case-plot pca" viewBox="0 0 420 260" role="img" aria-label="Países em três dimensões projetados na primeira componente principal"><line class="axis" x1="99.8" y1="196.7" x2="264.8" y2="235.5"/><line class="axis" x1="99.8" y1="196.7" x2="188.4" y2="134.3"/><line class="axis" x1="99.8" y1="196.7" x2="99.8" y2="42.8"/><text x="265" y="252" text-anchor="middle">PIB</text><text x="224" y="160" text-anchor="middle">Vida</text><text x="100" y="37" text-anchor="middle">IDH</text><line class="pc" x1="119.8" y1="187.6" x2="318.3" y2="20.5"/><line class="res" x1="207.7" y1="100.4" x2="213.6" y2="108.7"/><line class="res" x1="207.4" y1="96.8" x2="215.4" y2="107.2"/><line class="res" x1="180.3" y1="140.5" x2="178.1" y2="138.6"/><line class="res" x1="253.6" y1="51.8" x2="264.5" y2="65.8"/><line class="res" x1="269.7" y1="55.1" x2="273.1" y2="58.6"/><line class="res" x1="149.5" y1="190.0" x2="136.8" y2="173.3"/><line class="res" x1="320.2" y1="58.7" x2="301.4" y2="34.8"/><line class="res" x1="178.5" y1="126.9" x2="184.3" y2="133.3"/><circle class="proj" cx="213.6" cy="108.7" r="5"/><circle class="proj" cx="215.4" cy="107.2" r="5"/><circle class="proj" cx="178.1" cy="138.6" r="5"/><circle class="proj" cx="264.5" cy="65.8" r="5"/><circle class="proj" cx="273.1" cy="58.6" r="5"/><circle class="proj" cx="136.8" cy="173.3" r="5"/><circle class="proj" cx="301.4" cy="34.8" r="5"/><circle class="proj" cx="184.3" cy="133.3" r="5"/><circle class="orig" cx="207.7" cy="100.4" r="6"/><circle class="orig" cx="207.4" cy="96.8" r="6"/><circle class="orig" cx="180.3" cy="140.5" r="6"/><circle class="orig" cx="253.6" cy="51.8" r="6"/><circle class="orig" cx="269.7" cy="55.1" r="6"/><circle class="orig" cx="149.5" cy="190.0" r="6"/><circle class="orig" cx="320.2" cy="58.7" r="6"/><circle class="orig" cx="178.5" cy="126.9" r="6"/></svg></div>
+<div class="case-body"><span class="case-tag">PCA</span><h2>Dá para resumir o desenvolvimento de um país?</h2><p>O PCA cria novos eixos que preservam o máximo de variação dos dados. Neste estudo, PIB per capita, expectativa de vida e IDH são projetados em uma única direção principal.</p>
+
+<p class="case-tech">Python, pandas, NumPy, Matplotlib</p>
+<a class="case-button" href="https://github.com/LucasDS9/Estudos-de-caso/blob/main/Mathematics/Algebra%20linear/PCAa.ipynb" target="_blank" rel="noopener">Ver projeto</a></div></article></div></div></div>
+  <div class="topic-page" id="machine-learning"><div class="topic-page-inner"><a class="topic-back" href="#estudos"><i class="fa-solid fa-arrow-left"></i> Voltar aos estudos</a><h1 class="topic-title">Machine Learning</h1><div class="case-grid"><article class="case-card">
+<div class="case-figure"><svg class="case-plot" viewBox="0 0 420 260" role="img" aria-label="Dispersão de horas de estudo por nota, com reta de regressão e resíduos"><text x="34" y="226" text-anchor="end">2</text><text x="34" y="174" text-anchor="end">4</text><text x="34" y="122" text-anchor="end">6</text><text x="34" y="70" text-anchor="end">8</text><text x="34" y="18" text-anchor="end">10</text><text x="44" y="240" text-anchor="middle">0</text><text x="88" y="240" text-anchor="middle">1</text><text x="132" y="240" text-anchor="middle">2</text><text x="176" y="240" text-anchor="middle">3</text><text x="220" y="240" text-anchor="middle">4</text><text x="264" y="240" text-anchor="middle">5</text><text x="308" y="240" text-anchor="middle">6</text><text x="352" y="240" text-anchor="middle">7</text><text x="396" y="240" text-anchor="middle">8</text><line class="res" x1="44" x2="44" y1="196.0" y2="156.6"/><line class="res" x1="88" x2="88" y1="157.0" y2="139.2"/><line class="res" x1="132" x2="132" y1="112.8" y2="121.8"/><line class="res" x1="176" x2="176" y1="81.6" y2="104.5"/><line class="res" x1="220" x2="220" y1="50.4" y2="87.1"/><line class="res" x1="264" x2="264" y1="37.4" y2="69.7"/><line class="res" x1="308" x2="308" y1="32.2" y2="52.3"/><line class="res" x1="352" x2="352" y1="47.8" y2="35.0"/><line class="res" x1="396" x2="396" y1="68.6" y2="17.6"/><line class="fit" x1="44" y1="156.6" x2="396" y2="17.6"/><circle cx="44" cy="196.0" r="5"/><circle cx="88" cy="157.0" r="5"/><circle cx="132" cy="112.8" r="5"/><circle cx="176" cy="81.6" r="5"/><circle cx="220" cy="50.4" r="5"/><circle cx="264" cy="37.4" r="5"/><circle cx="308" cy="32.2" r="5"/><circle cx="352" cy="47.8" r="5"/><circle cx="396" cy="68.6" r="5"/><text x="220" y="256" text-anchor="middle">horas de estudo</text><text x="8" y="14">nota</text></svg></div>
+<div class="case-body"><span class="case-tag">Regressão linear</span>
+<h2>Estudar mais garante nota maior?</h2>
+<p>A regressão linear busca a reta que melhor descreve a relação entre duas variáveis. Aqui, ela estima a nota média a partir das horas de estudo, e os resíduos mostram onde o modelo erra.</p>
+
+
+<p class="case-tech">Python, pandas, scikit-learn, Matplotlib</p>
+<a class="case-button" href="https://github.com/LucasDS9/Estudos-de-caso/blob/main/Machine%20learning/2.%20Linear-Regression.ipynb" target="_blank" rel="noopener">Ver projeto</a></div>
+</article></div></div></div>
   <div class="topic-page" id="deep-learning"><div class="topic-page-inner"><a class="topic-back" href="#estudos"><i class="fa-solid fa-arrow-left"></i> Voltar aos estudos</a><h1 class="topic-title">Deep Learning</h1></div></div>
   <div class="topic-page" id="ia"><div class="topic-page-inner"><a class="topic-back" href="#estudos"><i class="fa-solid fa-arrow-left"></i> Voltar aos estudos</a><h1 class="topic-title">IA</h1></div></div>
 
